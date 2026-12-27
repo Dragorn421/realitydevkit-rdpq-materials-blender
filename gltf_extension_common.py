@@ -1,7 +1,7 @@
 import bpy
 import addon_utils
 
-glTF_extension_name = "EXT_libdragon_rdpq_materials_jmat"
+glTF_extension_name = "EXT_realitydevkit_rdpq_materials_jmat"
 
 glTF2_addon_ver = None
 

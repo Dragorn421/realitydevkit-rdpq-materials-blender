@@ -4,24 +4,22 @@ from typing import TYPE_CHECKING
 
 import bpy
 
-
 if TYPE_CHECKING:
     from . import RDPQSceneProperties, RDPQWorldProperties
     from . import rdpq_material_props
 
     @typing.overload
-    def LIBDRAGON_RDPQ(data: bpy.types.Scene) -> "RDPQSceneProperties": ...
+    def RDK_RDPQ(data: bpy.types.Scene) -> "RDPQSceneProperties": ...
     @typing.overload
-    def LIBDRAGON_RDPQ(data: bpy.types.World) -> "RDPQWorldProperties": ...
+    def RDK_RDPQ(data: bpy.types.World) -> "RDPQWorldProperties": ...
     @typing.overload
-    def LIBDRAGON_RDPQ(
+    def RDK_RDPQ(
         data: bpy.types.Material,
     ) -> rdpq_material_props.RDPQMaterialProperties: ...
 
 
-def LIBDRAGON_RDPQ(data):
-    return data.libdragon_rdpq
-
+def RDK_RDPQ(data):
+    return data.realitydevkit_rdpq
 
 
 def intlog2(v: int):

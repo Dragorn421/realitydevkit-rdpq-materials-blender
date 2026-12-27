@@ -12,7 +12,7 @@ if gltf_extension_common.gltf_export_props_use_register_panel:
 
         bl_space_type = "FILE_BROWSER"
         bl_region_type = "TOOL_PROPS"
-        bl_label = "libdragon RDPQ materials"
+        bl_label = "RDK RDPQ materials"
         bl_parent_id = "GLTF_PT_export_user_extensions"
         bl_options = {"DEFAULT_CLOSED"}
 
@@ -128,7 +128,7 @@ class glTF2ExportUserExtension:
         self.Extension = Extension
         scene = bpy.context.scene
         assert scene is not None
-        self.properties = util.LIBDRAGON_RDPQ(scene).gltf_extension_export
+        self.properties = util.RDK_RDPQ(scene).gltf_extension_export
 
     def gather_material_hook(
         self,
@@ -152,14 +152,14 @@ class glTF2ExportUserExtension:
     ):
         scene = bpy.context.scene
         assert scene is not None
-        if not util.LIBDRAGON_RDPQ(scene).gltf_extension_export.enabled:
+        if not util.RDK_RDPQ(scene).gltf_extension_export.enabled:
             return
         if not isinstance(blender_material, bpy.types.Material):
             # work around bug in the gltf addon shipped with Blender 5.2.0
             # https://github.com/KhronosGroup/glTF-Blender-IO/issues/2732
             blender_material = bpy.data.materials[gltf2_material.name]
         jmat, mat_textures = mkmaterial_export.rdpq_material_properties_to_dict(
-            util.LIBDRAGON_RDPQ(blender_material)
+            util.RDK_RDPQ(blender_material)
         )
         for i in (0, 1):
             if i in mat_textures:
@@ -180,8 +180,8 @@ class glTF2ExportUserExtension:
 
 class glTFExtensionExportProperties(bpy.types.PropertyGroup):
     enabled: bpy.props.BoolProperty(
-        name="libdragon RDPQ materials",
-        description="Include this extension in the exported glTF file.",
+        name="RDK RDPQ materials",
+        description="Include this extension in the exported glTF file",
         default=True,
     )
 
@@ -190,4 +190,4 @@ def draw_gltf_extension_props(context: bpy.types.Context, layout: bpy.types.UILa
     layout.use_property_split = False
     scene = context.scene
     assert scene is not None
-    layout.prop(util.LIBDRAGON_RDPQ(scene).gltf_extension_export, "enabled")
+    layout.prop(util.RDK_RDPQ(scene).gltf_extension_export, "enabled")

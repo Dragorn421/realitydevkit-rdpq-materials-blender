@@ -1,9 +1,9 @@
 bl_info = {
-    "name": "libdragon RDPQ materials",
+    "name": "RDK RDPQ materials",
     "version": (0, 0, 1),
     "author": "Dragorn421",
     "location": "Material Properties",
-    "description": "RDPQ materials for the libdragon N64 homebrew SDK",
+    "description": "RDPQ materials for the Reality Development Kit (N64 homebrew)",
     "category": "Material",
     "blender": (3, 2, 0),
 }
@@ -86,7 +86,7 @@ def prop_split(layout: bpy.types.UILayout, data, prop_name: str):
 
 class RDPQWorldPanel(bpy.types.Panel):
     bl_label = "RDPQ Defaults"
-    bl_idname = "WORLD_PT_libdragon_rdpq"
+    bl_idname = "WORLD_PT_realitydevkit_rdpq"
     bl_space_type = "PROPERTIES"
     bl_region_type = "WINDOW"
     bl_context = "world"
@@ -100,7 +100,7 @@ class RDPQWorldPanel(bpy.types.Panel):
         assert layout is not None
         world = context.world
         assert world is not None
-        world_rdpq = util.LIBDRAGON_RDPQ(world)
+        world_rdpq = util.RDK_RDPQ(world)
         wdcr = world_rdpq.defaults.combiner.registers
         wdbr = world_rdpq.defaults.blender.registers
         wdrm = world_rdpq.defaults.render_mode
@@ -162,7 +162,7 @@ class RDPQWorldPanel(bpy.types.Panel):
 
 
 class RDPQMaterialPanel(bpy.types.Panel):
-    bl_idname = "MATERIAL_PT_libdragon_rdpq"
+    bl_idname = "MATERIAL_PT_realitydevkit_rdpq"
     bl_label = "RDPQ"
     bl_space_type = "PROPERTIES"
     bl_region_type = "WINDOW"
@@ -177,7 +177,7 @@ class RDPQMaterialPanel(bpy.types.Panel):
         assert layout is not None
         mat = context.material
         assert mat is not None
-        mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+        mat_rdpq = util.RDK_RDPQ(mat)
 
         if sync_to_fast64.is_fast64_available():
             if sync_to_fast64.is_fast64_material(mat):
@@ -219,7 +219,7 @@ class RDPQMaterialPanel(bpy.types.Panel):
                 prop_split(box, texture_props, "mipmap")
                 prop_split(box, texture_props, "dithering")
 
-            # TODO do libdragon placeholders also contain ST information?
+            # TODO do RDK placeholders also contain ST information?
             # aka should ST props only be drawn if not a placeholder?
 
             box_s = box.box()
@@ -398,13 +398,13 @@ classes = (
 def register():
     for cls in classes:
         bpy.utils.register_class(cls)
-    bpy.types.Scene.libdragon_rdpq = (  # type: ignore
+    bpy.types.Scene.realitydevkit_rdpq = (  # type: ignore
         bpy.props.PointerProperty(type=RDPQSceneProperties)
     )
-    bpy.types.Material.libdragon_rdpq = (  # type: ignore
+    bpy.types.Material.realitydevkit_rdpq = (  # type: ignore
         bpy.props.PointerProperty(type=rdpq_material_props.RDPQMaterialProperties)
     )
-    bpy.types.World.libdragon_rdpq = (  # type: ignore
+    bpy.types.World.realitydevkit_rdpq = (  # type: ignore
         bpy.props.PointerProperty(type=RDPQWorldProperties)
     )
     bpy.app.handlers.load_post.append(
@@ -417,7 +417,7 @@ def register():
     if gltf_extension_common.gltf_export_props_use_exporter_extension_layout_draw:
         from io_scene_gltf2 import exporter_extension_layout_draw  # type: ignore
 
-        exporter_extension_layout_draw["libdragon RDPQ materials"] = (
+        exporter_extension_layout_draw["RDK RDPQ materials"] = (
             gltf_extension_export.draw_gltf_extension_props
         )
 
@@ -433,7 +433,7 @@ def unregister():
     if gltf_extension_common.gltf_export_props_use_exporter_extension_layout_draw:
         from io_scene_gltf2 import exporter_extension_layout_draw  # type: ignore
 
-        del exporter_extension_layout_draw["libdragon RDPQ materials"]
+        del exporter_extension_layout_draw["RDK RDPQ materials"]
 
     try:
         bpy.app.handlers.load_post.remove(
@@ -441,8 +441,8 @@ def unregister():
         )
     except ValueError:
         pass
-    del bpy.types.Scene.libdragon_rdpq  # type: ignore
-    del bpy.types.Material.libdragon_rdpq  # type: ignore
-    del bpy.types.World.libdragon_rdpq  # type: ignore
+    del bpy.types.Scene.realitydevkit_rdpq  # type: ignore
+    del bpy.types.Material.realitydevkit_rdpq  # type: ignore
+    del bpy.types.World.realitydevkit_rdpq  # type: ignore
     for cls in reversed(classes):
         bpy.utils.unregister_class(cls)

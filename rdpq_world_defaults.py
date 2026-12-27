@@ -220,7 +220,7 @@ class RDPQWorldDefaultsProperties(bpy.types.PropertyGroup):
 
 
 class RDPQWorldDefaultsPlaceholderAddOperator(bpy.types.Operator):
-    bl_idname = "libdragon_rdpq.rdpq_world_defaults_placeholder_add"
+    bl_idname = "realitydevkit_rdpq.rdpq_world_defaults_placeholder_add"
     bl_label = "Add placeholder to RDPQ world defaults"
 
     @classmethod
@@ -230,7 +230,7 @@ class RDPQWorldDefaultsPlaceholderAddOperator(bpy.types.Operator):
     def execute(self, context):  # type: ignore
         world = context.world
         assert world is not None
-        world_rdpq = util.LIBDRAGON_RDPQ(world)
+        world_rdpq = util.RDK_RDPQ(world)
 
         world_rdpq.defaults.placeholders.add()
 
@@ -238,7 +238,7 @@ class RDPQWorldDefaultsPlaceholderAddOperator(bpy.types.Operator):
 
 
 class RDPQWorldDefaultsPlaceholderRemoveOperator(bpy.types.Operator):
-    bl_idname = "libdragon_rdpq.rdpq_world_defaults_placeholder_remove"
+    bl_idname = "realitydevkit_rdpq.rdpq_world_defaults_placeholder_remove"
     bl_label = "Remove placeholder from RDPQ world defaults"
 
     index: bpy.props.IntProperty()
@@ -250,7 +250,7 @@ class RDPQWorldDefaultsPlaceholderRemoveOperator(bpy.types.Operator):
     def execute(self, context):  # type: ignore
         world = context.world
         assert world is not None
-        world_rdpq = util.LIBDRAGON_RDPQ(world)
+        world_rdpq = util.RDK_RDPQ(world)
 
         world_rdpq.defaults.placeholders.remove(self.index)
 

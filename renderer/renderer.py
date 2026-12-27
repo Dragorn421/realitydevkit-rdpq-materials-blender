@@ -137,7 +137,7 @@ def get_material_data(
     ],
     mat: bpy.types.Material,
 ):
-    mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+    mat_rdpq = util.RDK_RDPQ(mat)
 
     def handle_texture_axis(
         texture_axis_props: rdpq_material_props.RDPQMaterialTextureAxisProperties,
@@ -160,7 +160,7 @@ def get_material_data(
             for default_placeholder in world_rdpq_defaults.placeholders:
                 if default_placeholder.slot_index == texture_props.placeholder:
                     img = default_placeholder.image
-                    # TODO do libdragon placeholders also contain ST information?
+                    # TODO do RDK placeholders also contain ST information?
                     break
         else:
             img = texture_props.image
@@ -741,8 +741,8 @@ def draw_mesh(
 
 
 class RDPQMaterialsRenderEngine(bpy.types.RenderEngine):
-    bl_idname = "LIBDRAGON_RDPQ_MATERIALS"
-    bl_label = "libdragon RDPQ materials"
+    bl_idname = "REALITYDEVKIT_RDPQ_MATERIALS"
+    bl_label = "RDK RDPQ materials"
     bl_use_preview = True
     bl_use_gpu_context = True
 
@@ -759,7 +759,7 @@ class RDPQMaterialsRenderEngine(bpy.types.RenderEngine):
         assert scene is not None
 
         if scene.world is not None:
-            world_rdpq_defaults = util.LIBDRAGON_RDPQ(scene.world).defaults
+            world_rdpq_defaults = util.RDK_RDPQ(scene.world).defaults
         else:
             world_rdpq_defaults = rdpq_world_defaults.WORLD_RDPQ_DEFAULTS_DEFAULTS
 
@@ -874,7 +874,7 @@ class RDPQMaterialsRenderEngine(bpy.types.RenderEngine):
             return
 
         if scene.world is not None:
-            world_rdpq_defaults = util.LIBDRAGON_RDPQ(scene.world).defaults
+            world_rdpq_defaults = util.RDK_RDPQ(scene.world).defaults
         else:
             world_rdpq_defaults = rdpq_world_defaults.WORLD_RDPQ_DEFAULTS_DEFAULTS
 

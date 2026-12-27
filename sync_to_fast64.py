@@ -10,7 +10,7 @@ SYNCED_MATERIALS: dict[bpy.types.Material, object] = {}
 
 
 def start_auto_sync_to_fast64(mat: bpy.types.Material):
-    mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+    mat_rdpq = util.RDK_RDPQ(mat)
     assert mat not in SYNCED_MATERIALS
     owner = object()
     SYNCED_MATERIALS[mat] = owner
@@ -24,7 +24,7 @@ def start_auto_sync_to_fast64(mat: bpy.types.Material):
 def on_update_auto_sync_to_fast64(self, context: bpy.types.Context):
     mat = context.material
     assert mat is not None
-    mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+    mat_rdpq = util.RDK_RDPQ(mat)
 
     if mat_rdpq.auto_sync_to_fast64:
         scene = bpy.context.scene
@@ -43,7 +43,7 @@ def on_update_auto_sync_to_fast64(self, context: bpy.types.Context):
 def handler_load_post_start_materials_auto_sync_to_fast64(*_):
     for mat in bpy.data.materials.values():
         assert mat is not None
-        mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+        mat_rdpq = util.RDK_RDPQ(mat)
         if mat_rdpq.auto_sync_to_fast64:
             start_auto_sync_to_fast64(mat)
 
@@ -108,10 +108,10 @@ COMBINER_1_MUXES_FAST64_MAP.update(
 def rdpq_material_props_to_fast64_props(
     mat: bpy.types.Material, world: Optional[bpy.types.World]
 ):
-    mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+    mat_rdpq = util.RDK_RDPQ(mat)
     mat_fast64 = mat.f3d_mat  # type: ignore
     if world is not None:
-        world_rdpq_defaults = util.LIBDRAGON_RDPQ(world).defaults
+        world_rdpq_defaults = util.RDK_RDPQ(world).defaults
     else:
         world_rdpq_defaults = rdpq_world_defaults.WORLD_RDPQ_DEFAULTS_DEFAULTS
 
@@ -163,7 +163,7 @@ def rdpq_material_props_to_fast64_props(
             for default_placeholder in world_rdpq_defaults.placeholders:
                 if default_placeholder.slot_index == texture_props.placeholder:
                     image = default_placeholder.image
-                    # TODO do libdragon placeholders also contain ST information?
+                    # TODO do RDK placeholders also contain ST information?
                     break
             tex_fast64_props.tex = image
             tex_fast64_props.use_tex_reference = True
@@ -487,11 +487,11 @@ def msgbus_sync_rdpq_material_props_to_fast64_props(
         for group_prop_name, group_prop_list in props_list.groups.items():
             sync_subscribe(getattr(thing, group_prop_name), group_prop_list)
 
-    sync_subscribe(mat, rdpq_material_props.LIBDRAGON_RDPQ_PROPS_LIST)
+    sync_subscribe(mat, rdpq_material_props.REALITYDEVKIT_RDPQ_PROPS_LIST)
 
 
 class RDPQMaterialPropsToFast64Operator(bpy.types.Operator):
-    bl_idname = "libdragon_rdpq.rdpq_material_props_to_fast64"
+    bl_idname = "realitydevkit_rdpq.rdpq_material_props_to_fast64"
     bl_label = "RDPQ properties to Fast64"
 
     @classmethod
@@ -523,7 +523,7 @@ def rdpq_material_copy_props(
     from_mat: bpy.types.Material,
     to_mat: bpy.types.Material,
 ):
-    copy_props(from_mat, to_mat, rdpq_material_props.LIBDRAGON_RDPQ_PROPS_LIST)
+    copy_props(from_mat, to_mat, rdpq_material_props.REALITYDEVKIT_RDPQ_PROPS_LIST)
 
 
 def rdpq_material_recreate_as_fast64(
@@ -559,7 +559,7 @@ def rdpq_material_recreate_as_fast64(
 
 
 class RDPQMaterialRecreateAsFast64Operator(bpy.types.Operator):
-    bl_idname = "libdragon_rdpq.rdpq_material_recreate_as_fast64"
+    bl_idname = "realitydevkit_rdpq.rdpq_material_recreate_as_fast64"
     bl_label = "Recreate RDPQ material as Fast64 material"
 
     @classmethod

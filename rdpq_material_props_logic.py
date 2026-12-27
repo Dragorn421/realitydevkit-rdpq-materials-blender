@@ -228,7 +228,7 @@ def on_update_blender_preset(self, context: bpy.types.Context):
         mat_rdpq_bl.b_1 = "1"
 
 
-SHADER_NODE_TEX_IMAGE_NAME = "libdragon RDPQ materials for face texture selection"
+SHADER_NODE_TEX_IMAGE_NAME = "RDK RDPQ materials for face texture selection"
 
 
 # This function ensures there is an active texture image shader node with the current
@@ -243,7 +243,7 @@ def on_update_texture_image(self, context: bpy.types.Context):
     assert isinstance(mat, bpy.types.Material)
 
     image = None
-    mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+    mat_rdpq = util.RDK_RDPQ(mat)
     if mat_rdpq.use_texture0:
         image = mat_rdpq.texture0.image
     if image is None and mat_rdpq.use_texture1:

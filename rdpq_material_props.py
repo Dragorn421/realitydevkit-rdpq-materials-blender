@@ -846,7 +846,7 @@ class RDPQMaterialProperties(bpy.types.PropertyGroup):
         name="Auto Sync To Fast64",
         description=(
             "Automatically set Fast64 material properties"
-            " based on the libdragon RDPQ material properties"
+            " based on the RDK RDPQ material properties"
         ),
         update=on_update_auto_sync_to_fast64_wrapper,
     )
@@ -896,7 +896,7 @@ class RecursivePropsList:
     groups: dict[str, "RecursivePropsList"]
 
 
-LIBDRAGON_RDPQ_TEXTURE_AXIS_PROPS_LIST = RecursivePropsList(
+RDK_RDPQ_TEXTURE_AXIS_PROPS_LIST = RecursivePropsList(
     (
         "translate",
         "scale",
@@ -906,7 +906,7 @@ LIBDRAGON_RDPQ_TEXTURE_AXIS_PROPS_LIST = RecursivePropsList(
     ),
     {},
 )
-LIBDRAGON_RDPQ_TEXTURE_PROPS_LIST = RecursivePropsList(
+RDK_RDPQ_TEXTURE_PROPS_LIST = RecursivePropsList(
     (
         "use_placeholder",
         "placeholder",
@@ -916,22 +916,22 @@ LIBDRAGON_RDPQ_TEXTURE_PROPS_LIST = RecursivePropsList(
         "dithering",
     ),
     {
-        "s": LIBDRAGON_RDPQ_TEXTURE_AXIS_PROPS_LIST,
-        "t": LIBDRAGON_RDPQ_TEXTURE_AXIS_PROPS_LIST,
+        "s": RDK_RDPQ_TEXTURE_AXIS_PROPS_LIST,
+        "t": RDK_RDPQ_TEXTURE_AXIS_PROPS_LIST,
     },
 )
-LIBDRAGON_RDPQ_PROPS_LIST = RecursivePropsList(
+REALITYDEVKIT_RDPQ_PROPS_LIST = RecursivePropsList(
     (),
     {
-        "libdragon_rdpq": RecursivePropsList(
+        "realitydevkit_rdpq": RecursivePropsList(
             (
                 # "auto_sync_to_fast64",  # left out on purpose
                 "use_texture0",
                 "use_texture1",
             ),
             {
-                "texture0": LIBDRAGON_RDPQ_TEXTURE_PROPS_LIST,
-                "texture1": LIBDRAGON_RDPQ_TEXTURE_PROPS_LIST,
+                "texture0": RDK_RDPQ_TEXTURE_PROPS_LIST,
+                "texture1": RDK_RDPQ_TEXTURE_PROPS_LIST,
                 "combiner": RecursivePropsList(
                     (
                         "preset",

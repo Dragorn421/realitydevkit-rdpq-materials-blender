@@ -106,7 +106,7 @@ def rdpq_material_properties_to_dict(
                     f"tex{tex_i}.dithering": texture_props.dithering,
                 }
             )
-        # TODO do libdragon placeholders also contain ST information?
+        # TODO do RDK placeholders also contain ST information?
         # aka should ST props only be exported if not a placeholder?
         handle_texture_axis(tex_i, "s", texture_props.s)
         handle_texture_axis(tex_i, "t", texture_props.t)
@@ -267,7 +267,7 @@ def rdpq_material_properties_to_dict(
 
 
 class RDPQMaterialExportOperator(bpy.types.Operator):
-    bl_idname = "libdragon_rdpq.rdpq_material_export"
+    bl_idname = "realitydevkit_rdpq.rdpq_material_export"
     bl_label = "Export RDPQ material"
 
     out_file: bpy.props.StringProperty(subtype="FILE_PATH")
@@ -279,7 +279,7 @@ class RDPQMaterialExportOperator(bpy.types.Operator):
     def execute(self, context):  # type: ignore
         mat = context.material
         assert mat is not None
-        mat_rdpq = util.LIBDRAGON_RDPQ(mat)
+        mat_rdpq = util.RDK_RDPQ(mat)
 
         mat_data, mat_textures = rdpq_material_properties_to_dict(mat_rdpq)
 

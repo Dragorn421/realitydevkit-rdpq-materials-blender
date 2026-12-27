@@ -12,7 +12,7 @@ if gltf_extension_common.gltf_export_props_use_register_panel:
 
         bl_space_type = "FILE_BROWSER"
         bl_region_type = "TOOL_PROPS"
-        bl_label = "libdragon RDPQ materials"
+        bl_label = "RDK RDPQ materials"
         bl_parent_id = "GLTF_PT_import_user_extensions"
         bl_options = {"DEFAULT_CLOSED"}
 
@@ -46,7 +46,7 @@ class glTF2ImportUserExtension:
     def __init__(self):
         scene = bpy.context.scene
         assert scene is not None
-        self.properties = util.LIBDRAGON_RDPQ(scene).gltf_extension_import
+        self.properties = util.RDK_RDPQ(scene).gltf_extension_import
 
     def gather_import_material_after_hook(
         self,
@@ -72,12 +72,12 @@ class glTF2ImportUserExtension:
     ):
         scene = bpy.context.scene
         assert scene is not None
-        if not util.LIBDRAGON_RDPQ(scene).gltf_extension_import.enabled:
+        if not util.RDK_RDPQ(scene).gltf_extension_import.enabled:
             return
         jmat = gltf_material.extensions.get(gltf_extension_common.glTF_extension_name)
         if jmat is None:
             return
-        mat_rdpq = util.LIBDRAGON_RDPQ(blender_mat)
+        mat_rdpq = util.RDK_RDPQ(blender_mat)
         mat_textures = {}
         for i in (0, 1):
             image_index = jmat.get(f"tex{i}.source")
@@ -95,8 +95,8 @@ class glTF2ImportUserExtension:
 
 class glTFExtensionImportProperties(bpy.types.PropertyGroup):
     enabled: bpy.props.BoolProperty(
-        name="libdragon RDPQ materials",
-        description="Use this extension from the imported glTF file.",
+        name="RDK RDPQ materials",
+        description="Use this extension from the imported glTF file",
         default=True,
     )
 
@@ -105,4 +105,4 @@ def draw_import(context: bpy.types.Context, layout: bpy.types.UILayout):
     layout.use_property_split = False
     scene = context.scene
     assert scene is not None
-    layout.prop(util.LIBDRAGON_RDPQ(scene).gltf_extension_import, "enabled")
+    layout.prop(util.RDK_RDPQ(scene).gltf_extension_import, "enabled")
